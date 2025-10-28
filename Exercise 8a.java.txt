@@ -1,0 +1,46 @@
+import java.util.*;
+
+class WordThread implements Runnable {
+    String text;
+    WordThread(String t) {
+        text = t;
+    }
+    public void run() {
+        System.out.println("\n--- Word Thread ---");
+        String[] words = text.split("\\s+");
+        for (String w : words) {
+            System.out.print(w + " ");
+            try { Thread.sleep(2000); } catch (InterruptedException e) {}
+        }
+        System.out.println("\n--- End of Word Thread ---");
+    }
+}
+
+class VowelThread implements Runnable {
+    String text;
+    VowelThread(String t) {
+        text = t;
+    }
+    public void run() {
+        System.out.println("\n--- Vowel Thread ---");
+        for (char c : text.toCharArray()) {
+            if ("AEIOUaeiou".indexOf(c) != -1) {
+                System.out.print(c + " ");
+                try { Thread.sleep(2000); } catch (InterruptedException e) {}
+            }
+        }
+        System.out.println("\n--- End of Vowel Thread ---");
+    }
+}
+
+public class WordVowelDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a paragraph:");
+        String text = sc.nextLine();
+        Thread t1 = new Thread(new WordThread(text));
+        Thread t2 = new Thread(new VowelThread(text));
+        t1.start();
+        t2.start();
+    }
+}

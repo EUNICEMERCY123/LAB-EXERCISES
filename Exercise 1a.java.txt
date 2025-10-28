@@ -1,0 +1,62 @@
+import java.util.Scanner;
+
+public class Discount {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Eunice Mercy");
+        System.out.println("URK24CS1266");
+
+        int n, age;
+        double price;
+
+        System.out.println("Enter Age: ");
+        age = sc.nextInt();
+
+        System.out.println("Enter: \n1 for Monday \n2 for Tuesday \n3 for Wednesday \n4 for Thursday \n5 for Friday \n6 for Saturday \n7 for Sunday");
+        n = sc.nextInt();
+
+        // Weekdays
+        if (n == 1 || n == 2 || n == 3 || n == 4 || n == 5) {
+            if (age < 5) {
+                System.out.println("Free ticket");
+            } else if (age >= 5 && age < 19) {
+                price = 200 - 200 * (50.0 / 100);
+                System.out.println("Ticket price: " + price);
+            } else if (age >= 19 && age < 61) {
+                price = 200 - 200 * (10.0 / 100);
+                System.out.println("Ticket price: " + price);
+            } else if (age >= 61) {
+                price = 200 - 200 * (40.0 / 100);
+                System.out.println("Ticket price: " + price);
+            } else {
+                System.out.println("Enter a valid age");
+            }
+        }
+
+        // Weekend
+        else if (n == 6 || n == 7) {
+            if (age < 5) {
+                System.out.println("Free ticket");
+            } else if (age >= 5 && age < 19) {
+                price = 200 - 200 * (40.0 / 100);
+                System.out.println("Ticket price: " + price);
+            } else if (age >= 19 && age < 61) {
+                price = 200;
+                System.out.println("Ticket price: " + price);
+            } else if (age >= 61) {
+                price = 200 - 200 * (30.0 / 100);
+                System.out.println("Ticket price: " + price);
+            } else {
+                System.out.println("Enter a valid age");
+            }
+        }
+
+        // Invalid day
+        else {
+            System.out.println("Invalid day number entered!");
+        }
+
+        sc.close();
+    }
+}

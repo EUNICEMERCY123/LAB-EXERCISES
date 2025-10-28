@@ -1,0 +1,87 @@
+package exercise_10;
+import javax.swing.*;
+import java.awt.event.*;
+
+public class SimpleCalculator extends JFrame implements ActionListener {
+
+    JLabel label1, label2;
+    JTextField text1, text2;
+    JButton addBtn, subBtn, mulBtn, divBtn;
+
+    public SimpleCalculator() {
+
+        setTitle("Simple Calculator");
+        setSize(350, 250);
+        setLayout(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        label1 = new JLabel("Enter First Number:");
+        label1.setBounds(30, 30, 150, 20);
+        add(label1);
+
+        text1 = new JTextField();
+        text1.setBounds(180, 30, 120, 20);
+        add(text1);
+
+        label2 = new JLabel("Enter Second Number:");
+        label2.setBounds(30, 70, 150, 20);
+        add(label2);
+
+        text2 = new JTextField();
+        text2.setBounds(180, 70, 120, 20);
+        add(text2);
+
+        addBtn = new JButton("ADD");
+        addBtn.setBounds(30, 120, 70, 30);
+        addBtn.addActionListener(this);
+        add(addBtn);
+
+        subBtn = new JButton("SUB");
+        subBtn.setBounds(100, 120, 70, 30);
+        subBtn.addActionListener(this);
+        add(subBtn);
+
+        mulBtn = new JButton("MUL");
+        mulBtn.setBounds(170, 120, 70, 30);
+        mulBtn.addActionListener(this);
+        add(mulBtn);
+
+        divBtn = new JButton("DIV");
+        divBtn.setBounds(240, 120, 70, 30);
+        divBtn.addActionListener(this);
+        add(divBtn);
+
+        setVisible(true);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        try {
+            double num1 = Double.parseDouble(text1.getText());
+            double num2 = Double.parseDouble(text2.getText());
+            double result = 0;
+
+            if (e.getSource() == addBtn) {
+                result = num1 + num2;
+            } else if (e.getSource() == subBtn) {
+                result = num1 - num2;
+            } else if (e.getSource() == mulBtn) {
+                result = num1 * num2;
+            } else if (e.getSource() == divBtn) {
+                if (num2 == 0) {
+                    JOptionPane.showMessageDialog(this, "Error: Division by zero!");
+                    return;
+                }
+                result = num1 / num2;
+            }
+
+            JOptionPane.showMessageDialog(this, "Result: " + result);
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Please enter valid numbers!");
+        }
+    }
+
+    public static void main(String[] args) {
+        new SimpleCalculator();
+    }
+}

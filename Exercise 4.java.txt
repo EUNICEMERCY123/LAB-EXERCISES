@@ -1,0 +1,77 @@
+import java.util.Scanner;
+
+class Fruit {
+    String Name;
+    private double pricePerKg;
+    private double quantityKg;
+
+    public Fruit(String name, double price, double quantity) {
+        this.Name = name;
+        this.pricePerKg = price;
+        this.quantityKg = quantity;
+    }
+
+    public double calculateTotalCost() {
+        return pricePerKg * quantityKg;
+    }
+
+    public void displayDetails() {
+        System.out.println("\nFruit: " + Name);
+        System.out.println("Price per kg: " + pricePerKg);
+        System.out.println("Quantity (kg): " + quantityKg);
+        System.out.println("Total Cost: " + calculateTotalCost());
+    }
+
+    public void updatePrice(double newPrice) {
+        this.pricePerKg = newPrice;
+    }
+
+    public void updateQuantity(double newQuantity) {
+        this.quantityKg = newQuantity;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter details for Fruit 1:");
+        System.out.print("Name: ");
+        String name1 = sc.nextLine();
+        System.out.print("Price per kg: ");
+        double price1 = sc.nextDouble();
+        System.out.print("Quantity (kg): ");
+        double quantity1 = sc.nextDouble();
+        sc.nextLine();
+
+        Fruit fruit1 = new Fruit(name1, price1, quantity1);
+
+        System.out.println("\nEnter details for Fruit 2:");
+        System.out.print("Name: ");
+        String name2 = sc.nextLine();
+        System.out.print("Price per kg: ");
+        double price2 = sc.nextDouble();
+        System.out.print("Quantity (kg): ");
+        double quantity2 = sc.nextDouble();
+
+        Fruit fruit2 = new Fruit(name2, price2, quantity2);
+
+        System.out.println("\nCustomer's Initial Purchase details:");
+        fruit1.displayDetails();
+        fruit2.displayDetails();
+
+        System.out.println("\nUpdate the details for " + fruit1.Name + ":");
+        System.out.print("Enter new price per kg: ");
+        double newPrice1 = sc.nextDouble();
+        System.out.print("Enter new quantity (kg): ");
+        double newQuantity1 = sc.nextDouble();
+
+        fruit1.updatePrice(newPrice1);
+        fruit1.updateQuantity(newQuantity1);
+
+        System.out.println("\nThe Updated Details for " + fruit1.Name + ":");
+        fruit1.displayDetails();
+
+        sc.close();
+    }
+}

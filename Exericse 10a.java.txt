@@ -1,0 +1,142 @@
+package exercise_10;
+import javax.swing.*;
+import java.awt.event.*;
+
+class StudentForm extends JFrame implements ActionListener {
+
+    JTextField tname, treg;
+    JRadioButton rmale, rfemale;
+    JCheckBox csports, cmusic, cart;
+    JComboBox<String> dept;
+    JButton submit;
+
+    StudentForm() {
+        setTitle("Student Registration");
+        setSize(400, 350);
+        setLayout(null);
+
+        JLabel l1 = new JLabel("Name:");
+        l1.setBounds(30, 30, 120, 20);
+        add(l1);
+
+        tname = new JTextField();
+        tname.setBounds(150, 30, 150, 20);
+        add(tname);
+
+        JLabel l2 = new JLabel("Reg No:");
+        l2.setBounds(30, 70, 120, 20);
+        add(l2);
+
+        treg = new JTextField();
+        treg.setBounds(150, 70, 150, 20);
+        add(treg);
+
+        JLabel l3 = new JLabel("Gender:");
+        l3.setBounds(30, 110, 120, 20);
+        add(l3);
+
+        rmale = new JRadioButton("Male");
+        rfemale = new JRadioButton("Female");
+        rmale.setBounds(150, 110, 70, 20);
+        rfemale.setBounds(230, 110, 80, 20);
+
+        ButtonGroup bg = new ButtonGroup();
+        bg.add(rmale);
+        bg.add(rfemale);
+
+        add(rmale);
+        add(rfemale);
+
+        JLabel l4 = new JLabel("Hobbies:");
+        l4.setBounds(30, 150, 120, 20);
+        add(l4);
+
+        csports = new JCheckBox("Sports");
+        cmusic = new JCheckBox("Music");
+        cart = new JCheckBox("Art");
+        csports.setBounds(150,150,70,20);
+        cmusic.setBounds(230,150,70,20);
+        cart.setBounds(310,150,60,20);
+
+        add(csports);
+        add(cmusic);
+        add(cart);
+
+        JLabel l5 = new JLabel("Department:");
+        l5.setBounds(30, 190, 120, 20);
+        add(l5);
+
+        String d[] = {"CSE", "ECE", "EEE", "MECH"};
+        dept = new JComboBox<>(d);
+        dept.setBounds(150, 190, 100, 20);
+        add(dept);
+
+        submit = new JButton("Submit");
+        submit.setBounds(150, 230, 100, 25);
+        add(submit);
+
+        submit.addActionListener(this);
+
+        setVisible(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        String name = tname.getText();
+        String reg = treg.getText();
+        String gender = "";
+        if(rmale.isSelected())
+            gender = "Male";
+        else if(rfemale.isSelected())
+            gender = "Female";
+        else
+            gender = "Not Selected";
+
+        String hob = "";
+        if(csports.isSelected()) hob += "Sports ";
+        if(cmusic.isSelected()) hob += "Music ";
+        if(cart.isSelected()) hob += "Art ";
+        if(hob.equals("")) hob = "None";
+
+        String dp = (String) dept.getSelectedItem();
+
+        new DisplayDetails(name, reg, gender, hob, dp);
+    }
+}
+
+class DisplayDetails extends JFrame {
+    DisplayDetails(String name, String reg, String gender, String hob, String dept) {
+        setTitle("Student Details");
+        setSize(350, 250);
+        setLayout(null);
+
+        JLabel a = new JLabel("Name: "+name);
+        a.setBounds(30, 30, 300, 20);
+        add(a);
+
+        JLabel b = new JLabel("Reg No: "+reg);
+        b.setBounds(30, 70, 300, 20);
+        add(b);
+
+        JLabel c = new JLabel("Gender: "+gender);
+        c.setBounds(30, 110, 300, 20);
+        add(c);
+
+        JLabel d = new JLabel("Hobbies: "+hob);
+        d.setBounds(30, 150, 300, 20);
+        add(d);
+
+        JLabel e = new JLabel("Dept: "+dept);
+        e.setBounds(30, 190, 300, 20);
+        add(e);
+
+        setVisible(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+}
+
+public class StudentApplication {
+    public static void main(String[] args) {
+        new StudentForm();
+    }
+}

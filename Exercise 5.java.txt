@@ -1,0 +1,73 @@
+import java.util.Scanner;
+
+class Worker {
+    String name;
+    double rate;
+
+    Worker(String n, double r) {
+        name = n;
+        rate = r;
+    }
+
+    double computePay(int h) {
+        return 0;
+    }
+}
+
+class DailyWorker extends Worker {
+    DailyWorker(String n, double r) {
+        super(n, r);
+    }
+
+    double computePay(int days) {
+        return days * rate;
+    }
+}
+
+class SalariedWorker extends Worker {
+    SalariedWorker(String n, double r) {
+        super(n, r);
+    }
+
+    double computePay(int h) {
+        return 40 * rate;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Worker w;
+
+        while (true) {
+            System.out.println("\n1. Daily Worker");
+            System.out.println("2. Salaried Worker");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice: ");
+            int ch = sc.nextInt();
+
+            if (ch == 3) break;
+
+            System.out.print("Enter name: ");
+            String n = sc.next();
+            System.out.print("Enter rate: ");
+            double r = sc.nextDouble();
+
+            if (ch == 1) {
+                w = new DailyWorker(n, r);
+                System.out.print("Enter number of working days: ");
+                int d = sc.nextInt();
+                System.out.println("Pay: " + w.computePay(d));
+            } else if (ch == 2) {
+                w = new SalariedWorker(n, r);
+                System.out.print("Enter number of hours: ");
+                int h = sc.nextInt();
+                System.out.println("Pay: " + w.computePay(h));
+            } else {
+                System.out.println("Invalid choice! Try again.");
+            }
+        }
+
+        sc.close();
+    }
+}

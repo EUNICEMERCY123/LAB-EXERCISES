@@ -1,0 +1,25 @@
+package exercise1;
+import java.util.Scanner;
+
+public class PalindromeCheck {
+    public static void main(String[] args) {
+        Scanner text = new Scanner(System.in);
+        System.out.print("Enter a string: ");
+        String str = text.nextLine();
+
+        String reverse = "";
+        int strLength = str.length();
+
+        for (int i = strLength - 1; i >= 0; i--) {
+            reverse = reverse + str.charAt(i);
+        }
+
+        if (str.toLowerCase().equals(reverse.toLowerCase())) {
+            System.out.println("The given string is a palindrome: " + str);
+        } else {
+            System.out.println("The given string is not a palindrome: " + str);
+        }
+
+        text.close();
+    }
+}
